@@ -16,25 +16,6 @@ const toast = document.getElementById('toast');
 const inputCPF = document.getElementById('cpf');
 const inputTelefone = document.getElementById('telefone');
 
-function mostrarToast(mensagem, tipo = 'sucesso') {
-  toast.textContent = mensagem;
-  toast.className = tipo === 'erro' ? 'toast erro' : 'toast';
-  toast.style.display = 'block';
-
-  setTimeout(() => {
-    toast.style.display = 'none';
-  }, 3000);
-}
-
-function validarCPF(cpf) {
-  const cpfLimpo = cpf.replace(/\D/g, '');
-  return cpfLimpo.length === 11;
-}
-
-function validarTelefone(telefone) {
-  const telefoneLimpo = telefone.replace(/\D/g, '');
-  return telefoneLimpo.length === 11;
-}
 
 async function listarClientes(filtro = '') {
   const clientes = await buscarClientes();
@@ -137,24 +118,6 @@ function excluirCliente(id) {
   clienteParaExcluir = id;
   modal.style.display = 'flex';
 }
-
-btnCancelar.addEventListener('click', () => {
-  clienteParaExcluir = null;
-  modal.style.display = 'none';
-});
-
-btnConfirmar.addEventListener('click', async () => {
-  if (clienteParaExcluir) {
-    await excluirClienteAPI(clienteParaExcluir);
-
-    mostrarToast('Cliente excluído com sucesso!');
-
-    clienteParaExcluir = null;
-    modal.style.display = 'none';
-
-    listarClientes(busca.value);
-  }
-});
 
 busca.addEventListener('input', () => {
   paginaAtual = 1;

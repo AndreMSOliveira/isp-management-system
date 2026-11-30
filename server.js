@@ -1,20 +1,33 @@
+
+require('dotenv').config();
+
 const express = require('express');
+const cors = require('cors');
+const path = require('path');
+
 const clienteRoutes = require('./routes/clienteRoutes');
+const loginRoutes = require('./routes/loginRoutes');
 
 const app = express();
 
+app.use(cors());
 app.use(express.json());
 
+// Tela inicial de login
 app.get('/', (req, res) => {
-  res.send('API funcionando!');
+    res.sendFile(path.join(__dirname, 'Frontend', 'login.html'));
 });
-const cors = require('cors');
 
-app.use(cors());
+// Arquivos do Frontend
+app.use(express.static(path.join(__dirname, 'Frontend')));
+
+// Rotas da API
+app.use(loginRoutes);
 app.use(clienteRoutes);
 
-const PORT = 3000;
+
+const PORT = process.env.PORT || 3000;
 
 app.listen(PORT, () => {
-  console.log(`Servidor rodando na porta ${PORT}`);
+    console.log(`Servidor rodando em http://localhost:${PORT}`);
 });

@@ -1,5 +1,6 @@
 const express = require('express');
 const router = express.Router();
+const authMiddleware = require('../middlewares/authMiddleware');
 
 const {
   listarClientes,
@@ -7,6 +8,8 @@ const {
   atualizarCliente,
   excluirCliente
 } = require('../controllers/clienteController');
+
+router.use(authMiddleware);
 
 router.get('/clientes', listarClientes);
 router.post('/clientes', criarCliente);

@@ -217,3 +217,33 @@ th {
 .toast.erro {
   background: #cc0000;
 }
+
+
+.usuario-logado {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+#nomeUsuario {
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+}
+
+.btn-logout {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.btn-logout:hover {
+    background-color: #b02a37;
+}

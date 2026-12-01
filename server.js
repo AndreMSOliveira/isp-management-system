@@ -7,6 +7,7 @@ const path = require('path');
 
 const clienteRoutes = require('./routes/clienteRoutes');
 const loginRoutes = require('./routes/loginRoutes');
+const planoRoutes = require('./routes/planoRoutes');
 
 const app = express();
 
@@ -23,6 +24,7 @@ app.use(express.static(path.join(__dirname, 'Frontend')));
 
 // Rotas da API
 app.use(loginRoutes);
+app.use(planoRoutes);
 app.use(clienteRoutes);
 
 

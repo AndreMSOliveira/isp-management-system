@@ -1,0 +1,174 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+    min-height: 100vh;
+}
+
+/* Menu lateral */
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 250px;
+    height: 100vh;
+    background: #10243e;
+    color: white;
+    padding: 25px 20px;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 40px;
+}
+
+.logo small {
+    display: block;
+    font-size: 12px;
+    font-weight: normal;
+    color: #94a3b8;
+    margin-top: 8px;
+}
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.menu-titulo {
+    font-size: 11px;
+    color: #94a3b8;
+    margin-bottom: 10px;
+}
+
+.menu a,
+.menu-desativado {
+    display: block;
+    color: #e2e8f0;
+    text-decoration: none;
+    padding: 14px;
+    border-radius: 8px;
+    font-size: 15px;
+    transition: background 0.2s;
+}
+
+.menu a:hover {
+    background: #1e3a5f;
+}
+
+.menu a.active {
+    background: #2563eb;
+    color: white;
+}
+
+.menu-desativado {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* Botão sair */
+
+.btn-sair {
+    margin-top: auto;
+    background: #dc2626;
+    color: white;
+    border: none;
+    padding: 13px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn-sair:hover {
+    background: #b91c1c;
+}
+
+/* Conteúdo principal */
+
+.main-content {
+    margin-left: 250px;
+    padding: 30px;
+    min-height: 100vh;
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.topbar h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.topbar p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+#nomeUsuario {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* Botão padrão */
+
+.btn-primary {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.btn-primary:hover {
+    background: #1d4ed8;
+}
+
+/* Responsividade */
+
+@media (max-width: 768px) {
+
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+    }
+
+    .logo {
+        margin-bottom: 20px;
+    }
+
+    .btn-sair {
+        margin-top: 20px;
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 20px;
+    }
+
+    .topbar h1 {
+        font-size: 22px;
+    }
+}
